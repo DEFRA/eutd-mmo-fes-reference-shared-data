@@ -450,7 +450,7 @@ export class BoomiService {
       throw new Error("Failed to obtain managed identity token");
     }
     logger.info(`[BOOMI-SERVICE][${resourceType}][AUTH-MODE][MANAGED-IDENTITY][EXCHANGE-ACCESS-TOKEN][SUCCESS] Successfully obtained access token from managed identity for token exchange`);
-    logger.info(`[BOOMI-SERVICE][${resourceType}][AUTH-MODE][MANAGED-IDENTITY][EXCHANGE-ACCESS-TOKEN] ${accessToken?.token}`);
+    // logger.info(`[BOOMI-SERVICE][${resourceType}][AUTH-MODE][MANAGED-IDENTITY][EXCHANGE-ACCESS-TOKEN] ${accessToken?.token}`);
     return accessToken.token;
   }
 
