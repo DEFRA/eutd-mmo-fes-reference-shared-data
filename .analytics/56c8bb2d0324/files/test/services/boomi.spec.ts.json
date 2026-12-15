@@ -1,0 +1,23 @@
+{
+  "schema": "ai-attribution-file/2",
+  "path": "test/services/boomi.spec.ts",
+  "added": 58,
+  "counts": {
+    "aiCompletion": 1,
+    "aiChat": 0,
+    "aiAgent": 0,
+    "aiModified": 0,
+    "pasted": 14,
+    "typed": 2,
+    "untracked": 41
+  },
+  "ranges": {
+    "ai-completion": "355",
+    "pasted": "358-363,365-369,371-373",
+    "typed": "356,370",
+    "untracked": "378,462-474,476,478-486,488-494,496,498-506"
+  },
+  "ai": [
+    [355, "c", "3a748048", 0]
+  ]
+}

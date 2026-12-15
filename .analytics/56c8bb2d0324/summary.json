@@ -1,0 +1,20 @@
+{
+  "schema": "ai-attribution/2",
+  "id": "56c8bb2d0324",
+  "extensionVersion": "1.1.1",
+  "totals": {
+    "aiCompletion": 2,
+    "aiChat": 0,
+    "aiAgent": 0,
+    "aiModified": 1,
+    "pasted": 14,
+    "typed": 4,
+    "untracked": 58
+  },
+  "fileCount": 3,
+  "signals": {
+    "agentHooks": "installed",
+    "completionKeys": "enabled",
+    "usage": "none"
+  }
+}
