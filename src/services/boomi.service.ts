@@ -182,6 +182,24 @@ interface IBoomiAddressResult {
 
 type resourceType = 'landing' | 'catchActivity' | 'salesNotes' | 'eLogs' | 'address' | 'catchSubmit' | 'catchVoid';
 
+const UK_COUNTRY_NAME = 'United Kingdom of Great Britain and Northern Ireland (the)';
+const UK_CONSTITUENT_COUNTRIES: ReadonlySet<string> = new Set([
+  'ENGLAND',
+  'SCOTLAND',
+  'WALES',
+  'NORTHERN IRELAND',
+  'GUERNSEY',
+  'JERSEY',
+  'ISLE OF MAN'
+]);
+
+const mapCountryName = (country: string): string => {
+  const normalisedCountry = country.trim().toUpperCase();
+  return UK_CONSTITUENT_COUNTRIES.has(normalisedCountry)
+    ? UK_COUNTRY_NAME
+    : country;
+};
+
 export class BoomiService {
 
   private static readonly oauthTokenCache = new Map<resourceType, { token: IOAuthResponse; expiresAtMs: number }>();
@@ -384,8 +402,8 @@ export class BoomiService {
     }
   }
 
-  static async getAddresses(postcode: string): Promise<CertificateAddress[]> {
-    const cacheKey = (postcode || '').trim().toUpperCase();
+  static async getAddresses(postcode: string = ''): Promise<CertificateAddress[]> {
+    const cacheKey = (postcode).trim().toUpperCase();
     const cached = this.addressCache.get(cacheKey);
     if (cached && cached.expiresAtMs > Date.now()) {
       logger.info(`[BOOMI][GET-ADDRESS][CACHE-HIT][${cacheKey}]`);
@@ -429,7 +447,7 @@ export class BoomiService {
             county: result.Address.County
           },
           ...(result.Address.Country) && {
-            country: result.Address.Country,
+            country: mapCountryName(result.Address.Country),
           },
           city: result.Address.Town,
           postCode: result.Address.Postcode

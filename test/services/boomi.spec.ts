@@ -352,9 +352,30 @@ describe('getAddresses', () => {
     await expect(BoomiService.getAddresses('AB1 1AB')).rejects.toThrow(error);
   });
 
+  it('will call sendRequest with an empty postcode', async () => {
+    await BoomiService.getAddresses();
+
+    const expectedHeaders = expect.objectContaining({
+      UserID: 'ref-boomi-user',
+      CustomerID: 'MMO',
+      Timestamp: expect.any(String),
+      RequestID: 'some-uuid'
+    });
+
+    expect(mockSendRequest).toHaveBeenCalledWith(
+      'address',
+      expectedHeaders,
+      'boomi-url',
+      {
+        postcode: ''
+      }
+    );
+  });
+
 });
 
 describe('mapAddresses', () => {
+  const ukCountryName = 'United Kingdom of Great Britain and Northern Ireland (the)';
 
   const minimumAddress = {
     AddressLine: 'ADDRESSLINE',
@@ -436,6 +457,52 @@ describe('mapAddresses', () => {
         postCode: 'POSTCODE',
       }
     ])
+  });
+
+  it.each([
+    'ENGLAND',
+    'SCOTLAND',
+    'WALES',
+    'NORTHERN IRELAND',
+    'GUERNSEY',
+    'JERSEY',
+    'ISLE OF MAN',
+    '  wAlEs  '
+  ])('will map [%s] country value to UK country name', (country) => {
+    const input: IBoomiAddressResponse = {
+      results: [{ Address: { ...minimumAddress, Country: country } }]
+    };
+
+    const result = BoomiService.mapAddresses(input);
+
+    expect(result).toStrictEqual([
+      {
+        address_line: 'ADDRESSLINE',
+        country: ukCountryName,
+        city: 'TOWN',
+        postCode: 'POSTCODE'
+      }
+    ]);
+  });
+
+  it.each([
+    'FRANCE',
+    'COUNTRY'
+  ])('will keep non-matching [%s] country unchanged', (country) => {
+    const input: IBoomiAddressResponse = {
+      results: [{ Address: { ...minimumAddress, Country: country } }]
+    };
+
+    const result = BoomiService.mapAddresses(input);
+
+    expect(result).toStrictEqual([
+      {
+        address_line: 'ADDRESSLINE',
+        country,
+        city: 'TOWN',
+        postCode: 'POSTCODE'
+      }
+    ]);
   });
 
   it('will map multiple addresses', () => {

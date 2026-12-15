@@ -1,0 +1,17 @@
+{
+  "schema": "ai-attribution-file/2",
+  "path": "package.json",
+  "added": 1,
+  "counts": {
+    "aiCompletion": 0,
+    "aiChat": 0,
+    "aiAgent": 0,
+    "aiModified": 0,
+    "pasted": 0,
+    "typed": 1,
+    "untracked": 0
+  },
+  "ranges": {
+    "typed": "3"
+  }
+}
